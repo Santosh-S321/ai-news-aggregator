@@ -139,3 +139,4 @@ tests/        unit and integration tests
 ## Acknowledgements
 
 Inspired by [datalumina/ai-news-aggregator](https://github.com/datalumina/ai-news-aggregator).
+
