@@ -86,6 +86,9 @@ def summarize_pending(session: Session, llm: LLM, settings: Settings) -> dict:
     pending = session.scalars(
         select(Article).where(Article.status == "embedded", Article.attempts < MAX_ATTEMPTS)
     ).all()
+    # End the transaction so the connection goes back to the pool while we wait on slow
+    # LLM calls; a connection left idle that long can be closed by the database.
+    session.commit()
     stats = {"summarized": 0, "failed": 0}
 
     def work(article: Article):

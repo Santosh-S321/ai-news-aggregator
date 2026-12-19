@@ -47,6 +47,9 @@ def pick_top_articles(
     ).all()
     if not candidates:
         return []
+    # Release the connection while the LLM re-ranks (and, later, while the email is sent);
+    # a connection left idle for minutes can be closed by the database.
+    session.commit()
 
     by_id = {a.id: a for a in candidates}
     ranked = rerank_with_fallback(
